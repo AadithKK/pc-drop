@@ -71,21 +71,21 @@ There is no main window. While a transfer arrives, a small liquid-glass pop-up s
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="media/popup-1-ask.png" alt="Real PC Drop pop-up asking to Decline, Accept, or Always accept a photo" width="100%"><br>
+      <img src="media/popup-1-clean.png" alt="Real PC Drop pop-up asking to Decline, Accept, or Always accept a photo" width="90%"><br>
       <sub><b>1. Ask</b> — Decline, Accept, or Always accept</sub>
     </td>
     <td align="center" width="50%">
-      <img src="media/popup-2-moving.png" alt="Real PC Drop pop-up showing live transfer progress ring" width="100%"><br>
+      <img src="media/popup-2-clean.png" alt="Real PC Drop pop-up showing live transfer progress ring" width="90%"><br>
       <sub><b>2. Receiving</b> — click the ring anytime to cancel</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="media/popup-3-saved.png" alt="Real PC Drop pop-up confirming Photo saved" width="100%"><br>
+      <img src="media/popup-3-clean.png" alt="Real PC Drop pop-up confirming Photo saved" width="90%"><br>
       <sub><b>3. Saved</b> — lands in <code>Downloads\AirDrop</code> and auto-opens</sub>
     </td>
     <td align="center" width="50%">
-      <img src="media/popup-4-link.png" alt="Real PC Drop pop-up for an unrecognised device sharing a link" width="100%"><br>
+      <img src="media/popup-4-clean.png" alt="Real PC Drop pop-up for an unrecognised device sharing a link" width="90%"><br>
       <sub><b>4. Links</b> — unrecognised devices always ask first</sub>
     </td>
   </tr>

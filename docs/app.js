@@ -87,15 +87,15 @@
           '<p class="stage-caption">Set AirDrop to Everyone for 10 Minutes, then tap this PC.</p>';
       } else if (activeStep === 1) {
         html =
-          '<img class="stage-real-img" src="assets/popup-1-ask.png" alt="Real PC Drop liquid-glass ask pop-up">' +
+          '<img class="stage-real-img" style="max-width:340px;border:0;box-shadow:none;" src="assets/popup-1-clean.png" alt="Real PC Drop liquid-glass ask pop-up">' +
           '<p class="stage-caption">Real app screenshot: click <strong>Always accept</strong> to trust this device\'s key.</p>';
       } else if (activeStep === 2) {
         html =
-          '<img class="stage-real-img" src="assets/popup-2-moving.png" alt="Real PC Drop liquid-glass progress pop-up">' +
+          '<img class="stage-real-img" style="max-width:340px;border:0;box-shadow:none;" src="assets/popup-2-clean.png" alt="Real PC Drop liquid-glass progress pop-up">' +
           '<p class="stage-caption">Real app screenshot: 2.4 MB took ~15 s over 2.4 GHz on Intel 3168. Click the ring to stop.</p>';
       } else {
         html =
-          '<img class="stage-real-img" src="assets/popup-3-saved.png" alt="Real PC Drop liquid-glass saved pop-up">' +
+          '<img class="stage-real-img" style="max-width:340px;border:0;box-shadow:none;" src="assets/popup-3-clean.png" alt="Real PC Drop liquid-glass saved pop-up">' +
           '<p class="stage-caption">Real app screenshot: saved to <code>Downloads\\AirDrop</code> and opened automatically.</p>';
       }
     } else {
@@ -125,7 +125,7 @@
           '<p class="stage-caption">Measured on one PC: 3 items arrived in about 3 seconds over home Wi-Fi.</p>';
       } else {
         html =
-          '<img class="stage-real-img" src="assets/popup-3-saved.png" alt="Real PC Drop saved pop-up">' +
+          '<img class="stage-real-img" style="max-width:340px;border:0;box-shadow:none;" src="assets/popup-3-clean.png" alt="Real PC Drop saved pop-up">' +
           '<p class="stage-caption">Lands in <code>Downloads\\AirDrop</code> and opens automatically (up to 15 items at once).</p>';
       }
     }
