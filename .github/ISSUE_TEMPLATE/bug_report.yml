@@ -1,0 +1,56 @@
+name: Bug Report
+description: Report a problem with PC Drop (AirDrop, Fast send, installer, or tray UI).
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! Please fill in the details below so it can be reproduced.
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Which part of PC Drop?
+      options:
+        - AirDrop (Intel Wireless-AC 3168)
+        - Fast send (home Wi-Fi)
+        - Tray pop-up / liquid glass UI
+        - Installer / Uninstaller
+        - Building from source
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: PC Drop version
+      placeholder: "e.g. 0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version & build
+      description: Run `winver` to check (Fast send requires 64-bit Windows 10 2004+ or Windows 11).
+      placeholder: "e.g. Windows 11 23H2 (22631)"
+    validations:
+      required: true
+  - type: input
+    id: apple-device
+    attributes:
+      label: Sending device (if applicable)
+      placeholder: "e.g. iPhone 15, iOS 18.x"
+  - type: textarea
+    id: steps
+    attributes:
+      label: What happened and how to reproduce it
+      placeholder: |
+        1. ...
+        2. ...
+        3. Expected ... but saw ...
+    validations:
+      required: true
+  - type: textarea
+    id: checkonly
+    attributes:
+      label: Output of `install.ps1 -CheckOnly` (optional)
+      render: text

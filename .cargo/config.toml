@@ -1,0 +1,3 @@
+# No DLLs to ship besides Wintun's.
+[target.x86_64-pc-windows-gnullvm]
+rustflags = ["-C", "target-feature=+crt-static"]

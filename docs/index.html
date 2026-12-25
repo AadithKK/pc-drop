@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PC Drop — AirDrop &amp; Fast send for Windows</title>
+  <meta name="description" content="Get photos, videos, files and links from an iPhone, iPad or Mac onto a Windows PC. Built in Rust with a GPU-refracted liquid-glass tray pop-up.">
+  <link rel="icon" type="image/png" href="assets/icon-64.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#top">
+        <img src="assets/icon-64.png" width="32" height="32" alt="" aria-hidden="true" class="brand-icon">
+        <span>PC Drop</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#demo">How it works</a>
+        <a href="#compare">Two ways in</a>
+        <a href="#install">Install</a>
+        <a href="#glass">The glass</a>
+        <a href="https://github.com/AadithKK/pc-drop">GitHub</a>
+      </nav>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle colour theme" title="Toggle light/dark theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="grid-backdrop" aria-hidden="true"></div>
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-row">
+            <span class="pill-tag">Rust · Windows 10 (2004+) &amp; 11 x64</span>
+            <span class="pill-tag">MIT Licence</span>
+          </div>
+          <h1>Drop files from your phone straight onto Windows.</h1>
+          <p class="lead">
+            PC Drop brings photos, videos, files and links from an iPhone, iPad or Mac onto your PC,
+            where they open by themselves. Nothing to install on the sending device.
+          </p>
+
+          <div class="cta-row">
+            <a class="btn-download" href="https://github.com/AadithKK/pc-drop/releases/latest/download/PC-Drop-Setup.exe">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12"></path>
+                <path d="M7 10l5 5 5-5"></path>
+                <path d="M5 20h14"></path>
+              </svg>
+              <span>Download PC-Drop-Setup.exe</span>
+            </a>
+            <a class="btn-secondary" href="https://github.com/AadithKK/pc-drop">View source on GitHub</a>
+          </div>
+
+          <p class="smartscreen-note">
+            Unsigned installer: if Windows shows an "unknown publisher" prompt, click <strong>More info</strong> then <strong>Run anyway</strong>.
+          </p>
+
+          <div class="limit-callout" role="note">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <circle cx="12" cy="16" r="0.6" fill="currentColor"></circle>
+            </svg>
+            <p>
+              <strong>Hardware limit for AirDrop:</strong> Direct AirDrop requires an
+              <strong>Intel Wireless-AC 3168</strong> Wi-Fi card on a PC connected by Ethernet cable, and runs at 2.4 GHz speeds (~15 s for 2.4 MB in testing).
+              <strong>Fast send</strong> works over home Wi-Fi on any 64-bit Windows 10 (2004+) or Windows 11 PC.
+            </p>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="glass-showcase" data-spring="tilt">
+            <div class="glass-specular" aria-hidden="true"></div>
+            <img src="assets/icon.png" width="88" height="88" alt="PC Drop liquid-glass app icon" class="hero-icon">
+            <div class="showcase-frame">
+              <img src="assets/popup-1-ask.png" alt="Real PC Drop liquid-glass pop-up asking to Decline, Accept, or Always accept an incoming photo" class="showcase-shot" id="heroShot">
+            </div>
+            <div class="shot-switcher" role="tablist" aria-label="Real app pop-up states">
+              <button type="button" role="tab" aria-selected="true" data-shot="assets/popup-1-ask.png" data-alt="Real PC Drop pop-up asking to Decline, Accept, or Always accept a photo">Ask</button>
+              <button type="button" role="tab" aria-selected="false" data-shot="assets/popup-2-moving.png" data-alt="Real PC Drop pop-up showing transfer progress ring">Moving</button>
+              <button type="button" role="tab" aria-selected="false" data-shot="assets/popup-3-saved.png" data-alt="Real PC Drop pop-up confirming Photo saved">Saved</button>
+              <button type="button" role="tab" aria-selected="false" data-shot="assets/popup-4-link.png" data-alt="Real PC Drop pop-up for an unrecognised device sharing a link">Link</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scroll-driven Interactive Demo of Both Ways In -->
+    <section class="demo-section" id="demo" aria-labelledby="demo-heading">
+      <div class="shell">
+        <div class="section-head">
+          <h2 id="demo-heading">Scroll through both ways in</h2>
+          <p>Switch between <strong>AirDrop</strong> and <strong>Fast send</strong>, or simply scroll down to step through a transfer from phone to desktop.</p>
+          <div class="mode-tabs" role="tablist" aria-label="Transfer method">
+            <button type="button" role="tab" id="tab-airdrop" aria-selected="true" aria-controls="panel-demo" data-mode="airdrop">AirDrop (Intel 3168 + Ethernet)</button>
+            <button type="button" role="tab" id="tab-fastsend" aria-selected="false" aria-controls="panel-demo" data-mode="fastsend">Fast send (Any Win 10/11 PC)</button>
+          </div>
+        </div>
+
+        <div class="demo-layout" id="panel-demo">
+          <ol class="demo-steps" id="demoSteps">
+            <li class="demo-step is-active" data-step="0" tabindex="0">
+              <span class="step-num">01</span>
+              <div class="step-body">
+                <h3 data-airdrop="Open the share sheet" data-fastsend="Open Fast send from the tray">Open the share sheet</h3>
+                <p data-airdrop="On your iPhone, turn AirDrop to Everyone for 10 Minutes, share a photo or link, tap AirDrop, and pick your Windows PC."
+                   data-fastsend="Click the PC Drop icon near the clock and choose Fast send over home Wi-Fi. A QR code pops up for your local network.">
+                  On your iPhone, turn AirDrop to Everyone for 10 Minutes, share a photo or link, tap AirDrop, and pick your Windows PC.
+                </p>
+              </div>
+            </li>
+            <li class="demo-step" data-step="1" tabindex="0">
+              <span class="step-num">02</span>
+              <div class="step-body">
+                <h3 data-airdrop="Click Always accept once" data-fastsend="Scan the QR code once">Click Always accept once</h3>
+                <p data-airdrop="A liquid-glass pop-up springs out of the tray. Click Always accept to trust that device's cryptographic key—future drops arrive without asking."
+                   data-fastsend="Point your iPhone camera at the code to open the local send page. You can pin it to your Home Screen or Share menu.">
+                  A liquid-glass pop-up springs out of the tray. Click Always accept to trust that device's cryptographic key—future drops arrive without asking.
+                </p>
+              </div>
+            </li>
+            <li class="demo-step" data-step="2" tabindex="0">
+              <span class="step-num">03</span>
+              <div class="step-body">
+                <h3 data-airdrop="Watch progress in the glass ring" data-fastsend="Transfer over home Wi-Fi">Watch progress in the glass ring</h3>
+                <p data-airdrop="The pop-up bends the wallpaper behind it on the GPU while showing progress. Click the blue ring anytime to cancel. Measured: 2.4 MB in ~15 s."
+                   data-fastsend="Pick photos, videos, or files on the page. They travel directly across your home Wi-Fi on port 8772. Measured: 3 items in ~3 s.">
+                  The pop-up bends the wallpaper behind it on the GPU while showing progress. Click the blue ring anytime to cancel. Measured: 2.4 MB in ~15 s.
+                </p>
+              </div>
+            </li>
+            <li class="demo-step" data-step="3" tabindex="0">
+              <span class="step-num">04</span>
+              <div class="step-body">
+                <h3 data-airdrop="Saved and opened automatically" data-fastsend="Lands in Downloads\AirDrop">Saved and opened automatically</h3>
+                <p data-airdrop="Files land in Downloads\AirDrop and open in their default app (links in your browser, up to 15 at once). Programs and scripts are never run."
+                   data-fastsend="Fast send drops into the exact same Downloads\AirDrop folder and auto-opens photos, videos, files, and links the same way.">
+                  Files land in Downloads\AirDrop and open in their default app (links in your browser, up to 15 at once). Programs and scripts are never run.
+                </p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="demo-stage-wrap">
+            <div class="demo-stage glass-panel" aria-live="polite">
+              <div class="stage-bar">
+                <span class="stage-badge" id="stageModeBadge">AirDrop · Intel 3168</span>
+                <span class="stage-step-label" id="stageStepLabel">Step 1 of 4</span>
+              </div>
+
+              <div class="stage-canvas" id="stageCanvas">
+                <!-- Dynamic visual rendered & spring-animated by app.js -->
+                <div class="stage-scene" id="stageScene"></div>
+              </div>
+
+              <div class="stage-footer">
+                <div class="stage-progress-track" aria-hidden="true">
+                  <div class="stage-progress-fill" id="stageProgress"></div>
+                </div>
+                <div class="stage-controls">
+                  <button type="button" class="stage-btn" id="prevStep" aria-label="Previous step">Prev</button>
+                  <button type="button" class="stage-btn" id="nextStep" aria-label="Next step">Next</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Honest comparison table -->
+    <section class="compare-section" id="compare" aria-labelledby="compare-heading">
+      <div class="shell">
+        <div class="section-head">
+          <h2 id="compare-heading">AirDrop vs. Fast send</h2>
+          <p>Measured on one test PC so you know exactly what to expect before installing.</p>
+        </div>
+
+        <div class="table-wrap glass-panel">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Detail</th>
+                <th scope="col">AirDrop</th>
+                <th scope="col">Fast send</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">On the iPhone</th>
+                <td>Standard share sheet → AirDrop → this PC</td>
+                <td>Scan a QR code once, then use the page or Share menu shortcut</td>
+              </tr>
+              <tr>
+                <th scope="row">Supported PCs</th>
+                <td><strong>Only Intel Wireless-AC 3168</strong> Wi-Fi card, online by Ethernet cable</td>
+                <td>Any 64-bit Windows 10 (version 2004 or later) or Windows 11 PC</td>
+              </tr>
+              <tr>
+                <th scope="row">Where it works</th>
+                <td>Close by (direct AWDL link)</td>
+                <td>On your home Private Wi-Fi network</td>
+              </tr>
+              <tr>
+                <th scope="row">Measured speed</th>
+                <td>Slow: 2.4 MB photo took ~15 s (2.4 GHz channel rule)</td>
+                <td>Wi-Fi speed: 3 items took ~3 s</td>
+              </tr>
+              <tr>
+                <th scope="row">Wi-Fi driver change</th>
+                <td>Replaces Intel driver on 3168 while installed (Bluetooth keeps working)</td>
+                <td>None — your Wi-Fi driver is untouched</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Glass & Privacy (asymmetric split, not identical cards) -->
+    <section class="craft-section" id="glass" aria-labelledby="glass-heading">
+      <div class="shell craft-grid">
+        <div class="craft-media glass-panel">
+          <img src="assets/popup-2-moving.png" alt="Real PC Drop liquid-glass pop-up refracting background grid and rings" class="craft-img">
+          <img src="assets/popup-4-link.png" alt="Real PC Drop pop-up warning that an unrecognised device wants to share a link" class="craft-img">
+        </div>
+        <div class="craft-copy">
+          <h2 id="glass-heading">Real GPU refraction, not fake blur</h2>
+          <p>
+            Windows can blur what sits behind a window, but cannot bend it. PC Drop reads the patch of screen
+            directly under the pop-up on the graphics card—only while the pop-up is visible—and refracts it itself.
+            Because of that, the pop-up stays out of screenshots and screen recordings, and gracefully falls back
+            to frosted glass on older builds, rotated displays, or secondary GPUs.
+          </p>
+
+          <h3>Cryptographic trust, local storage</h3>
+          <p>
+            Device names can be spoofed, so PC Drop verifies the sender's key or signed Apple account record
+            against when you clicked <strong>Always accept</strong>. Everyone else has to ask. Trust records live
+            only in <code>%LOCALAPPDATA%\PC Drop\my-devices.json</code>.
+          </p>
+          <p>
+            The AirDrop radio service runs as <code>SYSTEM</code> and never touches received files; the tray app
+            runs as your user account. Executables and scripts are revealed in Explorer and never launched.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Install & Uninstall -->
+    <section class="install-section" id="install" aria-labelledby="install-heading">
+      <div class="shell install-box glass-panel">
+        <div>
+          <h2 id="install-heading">Install in two steps</h2>
+          <ol class="install-list">
+            <li>Download <code>PC-Drop-Setup.exe</code> from the latest GitHub release and run it.</li>
+            <li>Click <strong>Install</strong>, then <strong>Yes</strong>. If SmartScreen warns about an unknown publisher, choose <strong>More info → Run anyway</strong>.</li>
+          </ol>
+          <p class="install-meta">
+            Want to check what your PC supports first without changing anything? Run <code>install.ps1 -CheckOnly</code>.
+            To remove PC Drop cleanly—and restore Intel's Wi-Fi driver if AirDrop was installed—use
+            <strong>Settings → Apps → PC Drop → Uninstall</strong>.
+          </p>
+        </div>
+        <div class="install-action">
+          <a class="btn-download" href="https://github.com/AadithKK/pc-drop/releases/latest/download/PC-Drop-Setup.exe">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12"></path>
+              <path d="M7 10l5 5 5-5"></path>
+              <path d="M5 20h14"></path>
+            </svg>
+            <span>Download v0.1.0</span>
+          </a>
+          <a class="text-link" href="https://github.com/AadithKK/pc-drop/blob/main/NOTICE.md">Open-source notices &amp; licences</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p>
+        <strong>PC Drop</strong> — MIT Licence · Built in Rust by <a href="https://github.com/AadithKK">AadithKK</a> ·
+        <a href="https://github.com/AadithKK/pc-drop/blob/main/NOTICE.md">NOTICE.md</a> ·
+        <a href="https://github.com/AadithKK/pc-drop/blob/main/SECURITY.md">Security</a>
+      </p>
+      <p class="disclaimer">
+        AirDrop, iPhone, iPad and Mac are trademarks of Apple Inc. PC Drop is not made or endorsed by Apple or Intel.
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

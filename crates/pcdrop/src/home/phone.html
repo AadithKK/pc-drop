@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Send to PC">
+<meta name="color-scheme" content="light dark">
+<title>Send to {{name}}</title>
+<style>
+:root{--ink:#14181d;--soft:#5d6670;--back:#eef1f4;--card:#fff;--line:#d5dbe1;--go:#0a64d8}
+@media(prefers-color-scheme:dark){:root{--ink:#f1f4f7;--soft:#9ba5af;--back:#101316;--card:#1b2025;--line:#30373e;--go:#2f82f0}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:max(28px,env(safe-area-inset-top)) 20px max(28px,env(safe-area-inset-bottom));background:var(--back);color:var(--ink);font:17px/1.45 -apple-system,system-ui,sans-serif}
+main{max-width:460px;margin:auto}
+h1{font-size:30px;line-height:1.15;margin:0 0 20px}
+label.pick{display:block;padding:18px;border-radius:16px;background:var(--go);color:#fff;font-weight:600;font-size:19px;text-align:center;position:relative;margin-bottom:12px}
+label.other{background:var(--card);color:var(--ink);border:1px solid var(--line);font-size:17px;padding:14px}
+label.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+label.pick:focus-within{outline:3px solid var(--ink);outline-offset:2px}
+.busy label.pick{opacity:.45;pointer-events:none}
+#say{min-height:52px;margin:20px 0 6px}
+progress{width:100%;height:10px;accent-color:var(--go)}
+details{margin-top:26px;border-top:1px solid var(--line);padding-top:16px}
+summary{font-weight:600}
+ol{padding-left:22px}li{margin:9px 0}
+input.link{width:100%;font:14px ui-monospace,monospace;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+button{font:inherit;margin-top:8px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.soft{color:var(--soft);font-size:15px}
+</style>
+<main>
+<h1>Send to {{name}}</h1>
+<label class="pick">Choose photos and videos<input type="file" id="photos" multiple accept="image/jpeg,image/png,image/gif,video/*"></label>
+<label class="pick other">Choose files<input type="file" id="files" multiple></label>
+<div id="say" role="status">They open on the PC as soon as they arrive.</div>
+<progress id="bar" max="1" value="0" hidden></progress>
+<details>
+<summary>Keep it on your Home Screen</summary>
+<p>Tap the Share button in Safari, then Add to Home Screen. After that it’s one tap away.</p>
+</details>
+<details>
+<summary>Send from the Share menu in Photos</summary>
+<ol>
+<li>Open the Shortcuts app and tap + to make a new shortcut. Name it Send to PC.</li>
+<li>Open its details with the ⓘ button and turn on Show in Share Sheet.</li>
+<li>Add the action Repeat with Each. It should repeat with Shortcut Input.</li>
+<li>Inside it, add Get Contents of URL and paste this address:<br><input class="link" id="link" readonly><button id="copy">Copy address</button></li>
+<li>Open that action’s options. Set Method to POST, Request Body to File, and File to Repeat Item.</li>
+</ol>
+<p class="soft">Then pick photos, tap Share, and tap Send to PC. The first time, allow it to use your local network.</p>
+</details>
+<p class="soft">Works while the phone is on your home Wi-Fi. Anyone with this page’s address on your Wi-Fi can send files to the PC, so keep it to yourself.</p>
+</main>
+<script>
+const $=i=>document.getElementById(i),base=location.origin+'/{{key}}/';
+let used=false;
+$('link').value=base+'send';
+$('copy').onclick=()=>{$('link').select();$('link').setSelectionRange(0,999);document.execCommand('copy');$('copy').textContent='Copied'};
+const size=b=>b<1e6?Math.max(1,Math.round(b/1e3))+' KB':(b/1e6).toFixed(1)+' MB';
+const send=(f,q,on)=>new Promise((ok,no)=>{
+  const x=new XMLHttpRequest;
+  x.open('POST',base+'send?'+q);
+  x.setRequestHeader('X-Name',encodeURIComponent(f.name||''));
+  x.upload.onprogress=e=>on(e.loaded);
+  x.onload=()=>x.status==200?ok():no();
+  x.onerror=x.onabort=no;
+  x.send(f);
+});
+async function go(e){
+  const files=[...e.target.files];
+  if(!files.length)return;
+  used=true;
+  const total=files.reduce((n,f)=>n+f.size,0),n=files.length;
+  const q='batch='+Date.now()+Math.floor(Math.random()*1e6)+'&count='+n+'&total='+total;
+  document.body.className='busy';$('bar').hidden=false;$('bar').value=0;
+  let done=0,failed=0;const began=performance.now();
+  for(const[i,f]of files.entries()){
+    $('say').textContent=n>1?`Sending ${i+1} of ${n}`:'Sending';
+    try{await send(f,q,b=>$('bar').value=Math.min(1,(done+b)/total))}catch{failed++}
+    done+=f.size;$('bar').value=done/total;
+  }
+  const s=(performance.now()-began)/1000;
+  $('say').textContent=failed?`${failed} of ${n} didn’t arrive. Check that the phone is on your home Wi-Fi and the PC is on, then send ${failed>1?'them':'it'} again.`:`Sent ${n>1?n+' items':'it'}: ${size(total)} in ${s.toFixed(1)} s (${(total/1e6/s).toFixed(1)} MB/s).`;
+  document.body.className='';e.target.value='';
+}
+$('photos').onchange=$('files').onchange=go;
+// The PC's name keeps working when its number changes.
+if(/^[\d.]+$/.test(location.hostname)&&location.hostname!='127.0.0.1'){
+  const there='http://{{name}}.local:{{port}}/{{key}}/';
+  fetch(there+'ping').then(r=>r.text()).then(t=>{if(t=='here'&&!used&&!document.querySelector('details[open]'))location.replace(there)}).catch(()=>{});
+}
+</script>

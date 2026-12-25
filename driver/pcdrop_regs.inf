@@ -1,0 +1,80 @@
+; SPDX-License-Identifier: MIT
+; The register driver for the Intel Wireless-AC 3168.
+; It matches only a generic ID of the card, which ranks below the one Intel's own
+; driver uses. So adding this package changes nothing: the installer has to
+; choose it, and removing it gives the card back to Intel's driver.
+
+[Version]
+Signature   = "$Windows NT$"
+Class       = PCDropRadio
+ClassGuid   = {0b5e8f0e-5c0a-4a3c-8d0b-6d0f3f1c7a21}
+Provider    = %Provider%
+CatalogFile = pcdrop_regs.cat
+DriverVer   = 12/24/2026,1.0.0.0
+PnpLockdown = 1
+
+[ClassInstall32]
+AddReg = Class_AddReg
+
+[Class_AddReg]
+HKR,,,,%ClassName%
+HKR,,Icon,,"-5"
+
+[Manufacturer]
+%Provider% = Models, NTamd64.10.0...19041
+
+[Models.NTamd64.10.0...19041]
+%DeviceDesc% = Regs, PCI\VEN_8086&DEV_24FB&CC_0280
+
+[SourceDisksNames]
+1 = %DiskName%
+
+[SourceDisksFiles]
+pcdrop_regs.dll = 1
+
+[DestinationDirs]
+Regs_Copy = 13
+
+[Regs.NT]
+CopyFiles = Regs_Copy
+Include   = WUDFRD.inf
+Needs     = WUDFRD.NT
+
+[Regs_Copy]
+pcdrop_regs.dll
+
+[Regs.NT.HW]
+Include = WUDFRD.inf
+Needs   = WUDFRD.NT.HW
+AddReg  = Regs_HwAddReg
+
+[Regs_HwAddReg]
+; Only the system and administrators can reach the card's registers.
+HKR,,Security,,"D:P(A;;GA;;;SY)(A;;GA;;;BA)"
+; Message-signalled, so the card never shares an interrupt line it's not
+; served on.
+HKR,"Interrupt Management",,0x00000010
+HKR,"Interrupt Management\MessageSignaledInterruptProperties",,0x00000010
+HKR,"Interrupt Management\MessageSignaledInterruptProperties",MSISupported,0x00010001,1
+
+[Regs.NT.Services]
+Include = WUDFRD.inf
+Needs   = WUDFRD.NT.Services
+
+[Regs.NT.Wdf]
+UmdfService              = pcdrop_regs, Regs_Umdf
+UmdfServiceOrder         = pcdrop_regs
+UmdfDirectHardwareAccess = AllowDirectHardwareAccess
+UmdfRegisterAccessMode   = RegisterAccessUsingUserModeMapping
+; Not shared with other drivers' processes.
+UmdfHostProcessSharing   = ProcessSharingDisabled
+
+[Regs_Umdf]
+UmdfLibraryVersion = 2.31.0
+ServiceBinary      = %13%\pcdrop_regs.dll
+
+[Strings]
+Provider   = "PC Drop"
+ClassName  = "PC Drop radio"
+DeviceDesc = "Intel Wireless-AC 3168 (used by PC Drop)"
+DiskName   = "PC Drop register driver"

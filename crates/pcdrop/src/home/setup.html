@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Fast send to {{name}}</title>
+<style>
+:root{--ink:#14181d;--soft:#5d6670;--back:#eef1f4}
+@media(prefers-color-scheme:dark){:root{--ink:#f1f4f7;--soft:#9ba5af;--back:#101316}}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--back);color:var(--ink);font:18px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+main{display:flex;gap:56px;align-items:center;padding:40px;flex-wrap:wrap;max-width:900px}
+svg{width:300px;height:300px;border-radius:18px;flex:none}
+div{flex:1 1 320px}
+h1{font-size:36px;line-height:1.15;margin:0 0 18px;font-weight:600}
+ol{padding-left:24px;margin:0 0 18px}li{margin:10px 0}
+section{background:#ffd166;color:#241a00;border-radius:12px;padding:14px 16px;font-size:16px;margin:0 0 18px}
+p{color:var(--soft);font-size:15px;margin:10px 0}
+code{font-size:13px;overflow-wrap:anywhere}
+</style>
+<main>{{code}}
+<div><h1>Fast send to {{name}}</h1>
+<section {{public}}>Windows treats this network as public, so the iPhone can’t get through. If it’s your home network: open Settings, Network &amp; internet, then your connection’s properties, choose Private network, and reload this page.</section>
+<ol>
+<li>Put the iPhone on your home Wi-Fi.</li>
+<li>Point its Camera at the code and tap the link.</li>
+<li>Choose photos. They open here when they arrive.</li>
+</ol>
+<p>The page on the phone also shows how to put this on the Home Screen or in the Share menu.</p>
+<p>Keep the code to yourself: whoever has it and is on your Wi-Fi can send files here. In PC Drop’s menu, Forget my devices makes a new one.</p>
+<p>No camera? Open this in Safari: <code>{{link}}</code></p>
+</div></main>

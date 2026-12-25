@@ -1,0 +1,46 @@
+name: Make AirDrop work with my Wi-Fi card
+description: Request AirDrop (AWDL) driver support for a Wi-Fi card other than the Intel Wireless-AC 3168.
+title: "[Wi-Fi Card]: "
+labels: ["hardware", "enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        AirDrop uses Apple's AWDL wireless link, so PC Drop has to drive the Wi-Fi hardware directly. Right now only the **Intel Wireless-AC 3168** is implemented (Fast send over home Wi-Fi already works on any 64-bit Windows 10 2004+ or Windows 11 PC).
+
+        Share your card's exact hardware details below so it can be tracked.
+  - type: input
+    id: card-name
+    attributes:
+      label: Wi-Fi card model name
+      description: Found in Device Manager -> Network adapters.
+      placeholder: "e.g. Intel Wi-Fi 6 AX200 160MHz"
+    validations:
+      required: true
+  - type: input
+    id: pci-id
+    attributes:
+      label: PCI Vendor & Device ID
+      description: Device Manager -> Properties -> Details -> Hardware Ids (e.g. PCI\VEN_8086&DEV_2723).
+      placeholder: "PCI\\VEN_8086&DEV_..."
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: "e.g. Windows 11 24H2 (64-bit)"
+    validations:
+      required: true
+  - type: checkboxes
+    id: wired
+    attributes:
+      label: Network setup
+      options:
+        - label: This PC has a wired Ethernet connection (so the Wi-Fi card can be dedicated to AirDrop)
+        - label: I am willing to help test experimental builds on this hardware
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional notes (optional)
+      placeholder: Any extra details, or whether an OpenBSD / Linux driver reference exists for this chipset.

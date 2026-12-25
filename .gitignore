@@ -1,0 +1,6 @@
+/target/
+/dist/
+*.log
+home-key.txt
+my-devices.json
+/release/

@@ -1,0 +1,14 @@
+[workspace]
+members = ["crates/*", "vendor/owly-awdl", "vendor/owly-airdrop"]
+resolver = "3"
+
+# The two vendored protocol crates take their metadata from here.
+[workspace.package]
+version = "0.5.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+repository = "https://github.com/t4t5/owly"
+
+[profile.release]
+strip = "symbols"
