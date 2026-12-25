@@ -51,11 +51,11 @@
 ## Watch the Trailer
 
 <p align="center">
-  <a href="media/pc-drop-trailer.mp4">
-    <img src="media/pc-drop-trailer-preview.gif" alt="PC Drop trailer preview — click to open the full 60 FPS video with audio" width="92%">
+  <a href="https://github.com/AadithKK/pc-drop/raw/main/media/pc-drop-trailer.mp4">
+    <img src="media/pc-drop-trailer-preview.gif" alt="PC Drop desktop showcase trailer preview — click to open the full 60 FPS video with audio" width="92%">
   </a>
   <br>
-  <sub><b>Click the preview above (or <a href="media/pc-drop-trailer.mp4">open <code>media/pc-drop-trailer.mp4</code></a>) to watch or download the full 64-second 60 FPS trailer with audio.</b></sub>
+  <sub><b>Click the preview above (or <a href="https://github.com/AadithKK/pc-drop/raw/main/media/pc-drop-trailer.mp4">open <code>pc-drop-trailer.mp4</code></a>) to watch the full 62-second 60 FPS desktop showcase with audio.</b></sub>
 </p>
 
 ---
