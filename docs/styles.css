@@ -399,8 +399,22 @@ code {
 }
 
 /* Sections */
-.demo-section, .compare-section, .craft-section, .install-section {
+.trailer-section, .demo-section, .compare-section, .craft-section, .install-section {
   padding: 64px 0;
+}
+
+.trailer-shell {
+  padding: 12px;
+  overflow: hidden;
+}
+
+.trailer-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  background: #000;
 }
 
 .section-head {
