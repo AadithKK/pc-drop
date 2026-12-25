@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" role="img" aria-label="Animation: 2-step installation of PC-Drop-Setup.exe on Windows">
+  <title>PC Drop — 2-Step Install</title>
+  <defs>
+    <style>
+      :root {
+        --bg1: #f4f7fb; --bg2: #e7effa; --card: rgba(255,255,255,0.82);
+        --bd: rgba(15,23,42,0.12); --ink: #0b1220; --muted: #475569;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg1: #070b14; --bg2: #0f172a; --card: rgba(255,255,255,0.06);
+          --bd: rgba(255,255,255,0.14); --ink: #f8fafc; --muted: #94a3b8;
+        }
+      }
+      .step-1 { animation: hi 6s infinite; }
+      .step-2 { animation: hi 6s 2s infinite; }
+      .step-3 { animation: hi 6s 4s infinite; }
+      @keyframes hi {
+        0%, 30% { stroke-opacity: 0.95; }
+        34%, 100% { stroke-opacity: 0.2; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .step-1, .step-2, .step-3 { animation: none !important; stroke-opacity: 0.55; }
+      }
+    </style>
+    <linearGradient id="ibg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="var(--bg1)"/><stop offset="100%" stop-color="var(--bg2)"/>
+    </linearGradient>
+  </defs>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif">
+    <rect width="1200" height="220" rx="22" fill="url(#ibg)" stroke="var(--bd)" stroke-width="1.5"/>
+
+    <!-- Step 1 -->
+    <g transform="translate(36, 36)">
+      <rect class="step-1" width="352" height="148" rx="18" fill="var(--card)" stroke="#0a66e8" stroke-width="2"/>
+      <circle cx="38" cy="40" r="16" fill="#0a66e8"/><text x="38" y="45" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">1</text>
+      <text x="68" y="46" fill="var(--ink)" font-size="18" font-weight="750">Run PC-Drop-Setup.exe</text>
+      <text x="24" y="84" fill="var(--muted)" font-size="13.5">Download from the latest GitHub release.</text>
+      <text x="24" y="106" fill="var(--muted)" font-size="13.5">SmartScreen: More info → Run anyway.</text>
+    </g>
+
+    <!-- Arrow -->
+    <path d="M 400 110 L 418 110 M 412 103 L 419 110 L 412 117" stroke="#38bdf8" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Step 2 -->
+    <g transform="translate(424, 36)">
+      <rect class="step-2" width="352" height="148" rx="18" fill="var(--card)" stroke="#38bdf8" stroke-width="2"/>
+      <circle cx="38" cy="40" r="16" fill="#0284c7"/><text x="38" y="45" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">2</text>
+      <text x="68" y="46" fill="var(--ink)" font-size="18" font-weight="750">Click Install → Yes</text>
+      <text x="24" y="84" fill="var(--muted)" font-size="13.5">Detects Intel 3168 + Ethernet automatically.</text>
+      <text x="24" y="106" fill="var(--muted)" font-size="13.5">Other PCs install Fast send with zero driver changes.</text>
+    </g>
+
+    <!-- Arrow -->
+    <path d="M 788 110 L 806 110 M 800 103 L 807 110 L 800 117" stroke="#34d399" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Step 3 -->
+    <g transform="translate(812, 36)">
+      <rect class="step-3" width="352" height="148" rx="18" fill="var(--card)" stroke="#10b981" stroke-width="2"/>
+      <circle cx="38" cy="40" r="16" fill="#059669"/><text x="38" y="45" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">✓</text>
+      <text x="68" y="46" fill="var(--ink)" font-size="18" font-weight="750">Drop Straight to Tray</text>
+      <text x="24" y="84" fill="var(--muted)" font-size="13.5">Liquid-glass pop-up springs out near the clock.</text>
+      <text x="24" y="106" fill="var(--muted)" font-size="13.5">Clean uninstall restores Intel Wi-Fi anytime.</text>
+    </g>
+  </g>
+</svg>

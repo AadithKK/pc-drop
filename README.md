@@ -39,6 +39,10 @@
 
 ## Two ways in
 
+<p align="center">
+  <img src="media/two-ways.svg" alt="Animation comparing AirDrop (Intel Wireless-AC 3168 + Ethernet) and Fast send over home Wi-Fi" width="100%">
+</p>
+
 | | AirDrop | Fast send |
 | --- | --- | --- |
 | **On the iPhone** | Standard share sheet → AirDrop → this PC | Scan a QR code once, then a web page or Share menu shortcut |
@@ -94,6 +98,10 @@ There is no main window. While a transfer arrives, a small liquid-glass pop-up s
 ---
 
 ## Installing it
+
+<p align="center">
+  <img src="media/install-flow.svg" alt="Animation of the 2-step Windows installation flow for PC-Drop-Setup.exe" width="100%">
+</p>
 
 1. Download [**PC-Drop-Setup.exe**](https://github.com/AadithKK/pc-drop/releases/latest/download/PC-Drop-Setup.exe) from the latest release and open it.
 2. Click **Install**, then **Yes**.
